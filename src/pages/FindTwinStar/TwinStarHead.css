@@ -1,0 +1,13 @@
+#header_tab_tabImg {
+    transition: filter 0.3s linear;
+    filter: invert(79%) sepia(68%) saturate(1436%) hue-rotate(358deg) brightness(103%)
+      contrast(104%);
+  }
+#header_logo {
+    background: linear-gradient(45deg, #ffd600, #ff8c00, #ff4500); /* 노랑 → 주황 → 빨강 */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: invert(79%) sepia(68%) saturate(1436%) hue-rotate(358deg) brightness(103%)
+      contrast(104%);
+    transition: all 0.3s linear;
+}
