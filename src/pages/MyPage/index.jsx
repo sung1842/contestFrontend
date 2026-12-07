@@ -13,6 +13,7 @@ import wonyoungSample from "assets/images/bg_first.gif";
 import analysisSample1 from "assets/images/bg2.jpg";
 import analysisSample2 from "assets/images/bg2.jpg";
 import EditProfileModal from "./componenets/EditProfileModal";
+import { API_BASE_URL } from "../../apiConfig";
 
 // --- Styled Components ---
 
@@ -297,7 +298,7 @@ const MyPage = () => {
               <UserInfoSection
                 bgImage={
                   userInfo?.profileImage
-                    ? `http://localhost:9998/twinstar${userInfo.profileImage}`
+                    ? `${API_BASE_URL}${userInfo.profileImage}`
                     : defaultProfileImg
                 }
               >

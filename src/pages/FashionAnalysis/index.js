@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import styled, { keyframes } from "styled-components";
 import axios from "axios";
+import { API_BASE_URL } from "../../apiConfig";
 
 const UploadIcon = () => (
   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -190,7 +191,7 @@ const FashionAnalysisPage = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:9998/twinstar/api/fashion/analyze",
+        `${API_BASE_URL}/api/fashion/analyze`,
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );

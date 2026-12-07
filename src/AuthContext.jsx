@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from "./apiConfig";
 
 // 1. Context 생성
 const AuthContext = createContext();
@@ -16,7 +17,7 @@ const AuthProvider = ({ children }) => { // export 제거
     const [authUser, setAuthUser] = useState(null);
     const isAuthenticated = !!authUser; // authUser가 null이 아니면 true
 
-    const backendUrl = "http://localhost:9998/twinstar"; // 백엔드 기본 URL
+    const backendUrl = API_BASE_URL; // 백엔드 기본 URL
 
     // 초기 인증 상태 확인 (새로고침 시 세션 유효성 검사)
     useEffect(() => {

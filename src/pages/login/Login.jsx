@@ -17,6 +17,7 @@ import ToggleButton from "components/login/ToggleButton";
 import { useDispatch } from "react-redux";
 // 'login' 액션의 이름을 'loginAction'으로 변경하여 가져옵니다.
 import { login as loginAction } from "../../store/authSlice";
+import { API_BASE_URL } from "../../apiConfig";
 
 // ... (styled-components 코드는 이전과 동일)
 const LoginArea = styled.div`
@@ -160,7 +161,7 @@ const Login = () => {
     try {
       // 1. 로그인 요청을 보내 토큰을 받습니다.
       const loginResponse = await axios.post(
-        "http://localhost:9998/twinstar/user/login",
+        `${API_BASE_URL}/user/login`,
         { userId: userId, userPassword: userPassword },
         { withCredentials: true }
       );
@@ -177,7 +178,7 @@ const Login = () => {
         localStorage.setItem("accessToken", token);
 
         // 2. 로그인 성공 시, 받은 토큰으로 프로필 정보를 바로 요청합니다.
-        const profileResponse = await axios.get("http://localhost:9998/twinstar/user/profile", {
+        const profileResponse = await axios.get(`${API_BASE_URL}/user/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -225,7 +226,7 @@ const Login = () => {
     // 중복 체크 통과 시 서버로 데이터 전송
     axios
       .post(
-        "http://localhost:9998/twinstar/user/sign-up",
+        `${API_BASE_URL}/user/sign-up`,
         {
           userId: userId,
           userPassword: userPassword,
@@ -260,7 +261,7 @@ const Login = () => {
 
     axios
       .post(
-        "http://localhost:9998/twinstar/user/check-id",
+        `${API_BASE_URL}/user/check-id`,
         {
           userId: userId,
         },
@@ -291,7 +292,7 @@ const Login = () => {
 
     axios
       .post(
-        "http://localhost:9998/twinstar/user/check-name",
+        `${API_BASE_URL}/user/check-name`,
         {
           userName: userName,
         },
@@ -315,7 +316,7 @@ const Login = () => {
     e.preventDefault();
     axios
       .post(
-        "http://localhost:9998/twinstar/user/findPassword",
+        `${API_BASE_URL}/user/findPassword`,
         {
           userId: userId,
         },
@@ -342,7 +343,7 @@ const Login = () => {
     e.preventDefault();
     axios
       .post(
-        "http://localhost:9998/twinstar/user/findId",
+        `${API_BASE_URL}/user/findId`,
         {
           userPhoneNumber: userPhoneNumber,
         },
@@ -382,7 +383,7 @@ const Login = () => {
     }
     axios
       .post(
-        "http://localhost:9998/twinstar/user/resetPassword",
+        `${API_BASE_URL}/user/resetPassword`,
         {
           userId: userId,
           userPassword: userPassword,

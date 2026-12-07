@@ -7,6 +7,7 @@ import HeaderLogo from "../../components/header/HeaderLogo";
 import HeaderTab from "../../components/header/HeaderTab";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../store/authSlice";
+import { API_BASE_URL } from "../../apiConfig";
 
 const HeaderArea = styled.div`
   width: 100%;
@@ -183,7 +184,7 @@ const Header = () => {
                 id="profile"
                 src={
                   userInfo?.profileImage
-                    ? `http://localhost:9998/twinstar${userInfo.profileImage}`
+                    ? `${API_BASE_URL}${userInfo.profileImage}`
                     : defaultProfileImg
                 }
                 alt="Profile"

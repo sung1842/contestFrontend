@@ -4,8 +4,9 @@ import CameraModal from "./CameraModal";
 import axios from "axios";
 import Button from "./components/Button";
 import AnalysisResult from "./AnalysisResult";
+import { API_BASE_URL } from "../../apiConfig";
 
-const SERVER_URL = "http://localhost:9998/twinstar/api/analyze/celebrity";
+const SERVER_URL = `${API_BASE_URL}/api/analyze/celebrity`;
 
 const Area = styled.div`
   width: 100vw;

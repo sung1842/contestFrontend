@@ -23,6 +23,7 @@ import Login from "./pages/login/Login";
 import TwinStar from "./pages/FindTwinStar/TwinStar";
 import MyPage from "pages/MyPage";
 import FashionAnalysis from "pages/FashionAnalysis";
+import { API_BASE_URL } from "./apiConfig";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -49,7 +50,7 @@ export default function App() {
       if (token) {
         try {
           // 3. 토큰을 헤더에 담아 프로필 정보를 요청합니다.
-          const profileResponse = await axios.get("http://localhost:9998/twinstar/user/profile", {
+          const profileResponse = await axios.get(`${API_BASE_URL}/user/profile`, {
             headers: {
               Authorization: `Bearer ${token}`,
             },

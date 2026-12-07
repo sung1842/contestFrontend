@@ -4,6 +4,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { Doughnut } from "react-chartjs-2";
 import { Shirt, Palette, Sparkles, Tag, Search } from "lucide-react";
 import axios from "axios";
+import { API_BASE_URL } from "../../apiConfig";
 
 // Chart.js 등록
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -481,7 +482,7 @@ const AnalysisResult = forwardRef(({ result }, ref) => {
 
     try {
       const response = await axios.post(
-        "http://localhost:9998/twinstar/api/analyze/recommend-items",
+        `${API_BASE_URL}/api/analyze/recommend-items`,
         { name: celebName }
       );
 

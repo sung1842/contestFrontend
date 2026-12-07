@@ -4,7 +4,7 @@ module.exports = function(app) {
   app.use(
     '/api',
     createProxyMiddleware({
-      target: 'http://localhost:8080',	localhost:9998,
+      target: process.env.REACT_APP_PROXY_TARGET || 'http://localhost:9998',
       changeOrigin: true,
     })
   );

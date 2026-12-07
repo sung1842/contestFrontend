@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import styled from "styled-components";
+import { API_BASE_URL } from "../../../apiConfig";
 import { useSelector, useDispatch } from "react-redux"; // useDispatch import
 import axios from "axios"; // axios import
 import { login } from "../../../store/authSlice"; // Redux login 액션 import
@@ -182,7 +183,7 @@ const EditProfileModal = ({ isOpen, onClose }) => {
     if (isOpen) {
       console.log("🔑 Redux userInfo on Modal Open:", userInfo);
       const imageUrl = userInfo?.profileImage
-        ? `http://localhost:9998/twinstar${userInfo.profileImage}`
+        ? `${API_BASE_URL}${userInfo.profileImage}`
         : "/path/to/default/image.png";
       setImagePreview(imageUrl);
       setCurrentUserName(userInfo?.userName || userInfo?.userId || "");
@@ -228,7 +229,7 @@ const EditProfileModal = ({ isOpen, onClose }) => {
       // 3. 백엔드 API 호출
       const token = localStorage.getItem("accessToken");
       const response = await axios.put(
-        "http://localhost:9998/twinstar/user/profile/update",
+        `${API_BASE_URL}/user/profile/update`,
         formData,
         {
           headers: {
